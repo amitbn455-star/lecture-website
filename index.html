@@ -947,6 +947,7 @@ section.photo-banner { padding: 56px 40px 70px; background: var(--white); }
 
         .aud-tile { position: relative; overflow: hidden; border-radius: 6px; min-height: 270px; padding: 30px; display: flex; flex-direction: column; justify-content: flex-end; transition: transform .25s ease, box-shadow .25s ease; }
 
+        .aud-tile.photo > img, section .aud-tile.photo > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; }
         .aud-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 
         .aud-tile.photo { color: var(--white); background: var(--turquoise-dark); }
@@ -962,13 +963,9 @@ section.photo-banner { padding: 56px 40px 70px; background: var(--white); }
         .t-youth { grid-column: span 4; min-height: 340px; }
 
         .t-adults { grid-column: span 2; }
-/* Seniors tile: regular size, whole photo shown as sent (no zoom), blurred copy fills the sides */
+/* Seniors tile: photo fills the whole card (cover), no blurred side fill */
 
-        .t-adults::before { content: ""; position: absolute; inset: -30px; background: url("images/seniors.webp") center / cover no-repeat; filter: blur(22px); transform: scale(1.1); opacity: .9; }
-
-        .t-adults img { object-fit: contain; object-position: center; }
-
-        .t-adults.photo::after { background: linear-gradient(180deg, rgba(6,40,40,0) 58%, rgba(6,40,40,.9) 100%); }
+        .t-adults img { object-fit: cover; object-position: 50% 35%; }
 
         .t-work, .t-care, .t-events { grid-column: span 2; min-height: 330px; }
 
